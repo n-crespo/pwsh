@@ -31,7 +31,7 @@ function lg
   Invoke-WithColor { lazygit @a }
 }
 function gg
-{ Invoke-WithColor { wt -d "$($PWD.ProviderPath)" lazygit }
+{ Invoke-WithColor { wt --title "wt-floating" -d "$($PWD.ProviderPath)" lazygit }
 }
 
 function n
