@@ -200,7 +200,9 @@ Set-Alias s sfsu
 
 Set-PSReadlineOption -EditMode Emacs
 Set-PSReadLineOption -BellStyle None # shut up
-# Set-PSReadLineKeyHandler -Key Tab -ScriptBlock { Invoke-FzfTabCompletion }
+# works now that wt supports kitty terminal protocol!
+Set-PSReadLineKeyHandler -Chord Ctrl+Backspace -Function BackwardKillWord
+Set-PSReadLineKeyHandler -Chord Ctrl+Enter -Function AcceptSuggestion
 
 Set-PSReadLineKeyHandler -Key Ctrl+j -ScriptBlock {
   [Microsoft.PowerShell.PSConsoleReadLine]::RevertLine()
