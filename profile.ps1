@@ -18,7 +18,13 @@ if (Test-Path $envFile)
 function Invoke-WithColor([scriptblock]$Block)
 { $saved = $env:NO_COLOR
   Remove-Item Env:NO_COLOR -ErrorAction SilentlyContinue
-  try { & $Block } finally { if ($null -ne $saved) { $env:NO_COLOR = $saved } }
+  try
+  { & $Block
+  } finally
+  { if ($null -ne $saved)
+    { $env:NO_COLOR = $saved
+    }
+  }
 }
 function lg
 { $a = $args
