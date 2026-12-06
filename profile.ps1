@@ -209,6 +209,12 @@ Set-PSReadLineKeyHandler -Key Ctrl+j -ScriptBlock {
   [Microsoft.PowerShell.PSConsoleReadLine]::Insert("ji")
   [Microsoft.PowerShell.PSConsoleReadLine]::AcceptLine()
 }
+# open lazygit with <C-S-j>
+Set-PSReadLineKeyHandler -Chord "Ctrl+Shift+j" -ScriptBlock {
+  [Microsoft.PowerShell.PSConsoleReadLine]::RevertLine()
+  [Microsoft.PowerShell.PSConsoleReadLine]::Insert("lg")
+  [Microsoft.PowerShell.PSConsoleReadLine]::AcceptLine()
+}
 # Set-PSReadLineKeyHandler -Key Ctrl+r -ScriptBlock { Invoke-FuzzyHistory }
 # Set-PsFzfOption -PSReadlineChordProvider 'Ctrl+r' -PSReadlineChordReverseHistory 'Ctrl+r'
 # open file with <M-o>
