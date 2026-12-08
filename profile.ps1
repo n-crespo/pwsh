@@ -7,12 +7,6 @@ $env:FZF_DEFAULT_COMMAND="fd --type f --hidden --exclude .git --exclude .venv"
 $env:XDG_DATA_HOME = "$env:LOCALAPPDATA"
 $env:TIME_STYLE="+%b %d %I:%M %p"
 
-$envFile = "$HOME/.env"
-if (Test-Path $envFile)
-{
-  Invoke-Expression (Get-Content -Raw $envFile)
-}
-
 # functions
 # Run a command with NO_COLOR cleared (some hosts, e.g. T3 Code, export NO_COLOR=1)
 function Invoke-WithColor([scriptblock]$Block)
