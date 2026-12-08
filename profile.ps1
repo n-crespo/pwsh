@@ -230,5 +230,13 @@ SetPsFzfAlias "fj" Invoke-FuzzySetLocation
 SetPsFzfAlias "fk" Invoke-FuzzyKillProcess
 SetPsFzfAlias "fh" Invoke-FuzzyHistory
 
-Invoke-Expression (& { (zoxide init powershell --cmd j | Out-String) }) # Initialize zoxide
+# Initialize zoxide from a cached init script (spawning zoxide costs ~60ms).
+# Delete the cache file to regenerate it after upgrading zoxide.
+$zoxideCache = "$env:LOCALAPPDATA/pwsh-cache/zoxide-init.ps1"
+if (-not [IO.File]::Exists($zoxideCache))
+{
+  [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($zoxideCache)) | Out-Null
+  [IO.File]::WriteAllText($zoxideCache, (zoxide init powershell --cmd j | Out-String))
+}
+. $zoxideCache
 # Invoke-Expression (&sfsu hook)
