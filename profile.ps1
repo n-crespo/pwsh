@@ -233,7 +233,7 @@ Set-PSReadLineKeyHandler -Key "Ctrl+alt+l" -ScriptBlock {
 }
 # Set-PSReadLineKeyHandler -Key "Alt+c" -ScriptBlock { Invoke-FuzzySetLocation }
 SetPsFzfAlias "fj" Invoke-FuzzySetLocation
-SetPsFzfAlias "fk"Invoke-FuzzyKillProcess
+SetPsFzfAlias "fk" Invoke-FuzzyKillProcess
 SetPsFzfAlias "fh" Invoke-FuzzyHistory
 
 Invoke-Expression (& { (zoxide init powershell --cmd j | Out-String) }) # Initialize zoxide
