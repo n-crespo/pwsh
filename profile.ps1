@@ -127,7 +127,7 @@ function condai
 }
 
 # prompt (already optimized via .NET calls)
-# shortens D:\dev -> dev: and $HOME -> ~ (hard-coded checks, no regex/cmdlets)
+# shortens $HOME -> ~ (hard-coded check, no regex/cmdlets)
 $script:PromptHome = $HOME
 $script:PromptHomeLen = $HOME.Length
 
@@ -135,9 +135,7 @@ function global:prompt
 {
   $p = $pwd.ProviderPath
   $d = $p
-  if ($p.StartsWith('D:\dev', 'OrdinalIgnoreCase') -and ($p.Length -eq 6 -or $p[6] -eq '\'))
-  { $d = 'dev:' + $p.Substring(6)
-  } elseif ($p.StartsWith($PromptHome, 'OrdinalIgnoreCase') -and ($p.Length -eq $PromptHomeLen -or $p[$PromptHomeLen] -eq '\'))
+  if ($p.StartsWith($PromptHome, 'OrdinalIgnoreCase') -and ($p.Length -eq $PromptHomeLen -or $p[$PromptHomeLen] -eq '\'))
   { $d = '~' + $p.Substring($PromptHomeLen)
   }
 
