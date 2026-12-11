@@ -127,23 +127,20 @@ function condai
 }
 
 # prompt (already optimized via .NET calls)
-# shortens $HOME -> ~ and D:\a\b -> /a/b (hard-coded checks, no regex/cmdlets)
-$script:PromptHome = $HOME
-$script:PromptHomeLen = $HOME.Length
-
+# D:\home\a -> ~\a, everything else shown as-is
 function global:prompt
 {
   $p = $pwd.ProviderPath
   $d = $p
-  if ($p.StartsWith('D:\', 'OrdinalIgnoreCase'))
-  { $d = '/' + $p.Substring(3).Replace('\', '/')
-  } elseif ($p.StartsWith($PromptHome, 'OrdinalIgnoreCase') -and ($p.Length -eq $PromptHomeLen -or $p[$PromptHomeLen] -eq '\'))
-  { $d = '~' + $p.Substring($PromptHomeLen)
+  if ($p -eq 'D:\home' -or $p.StartsWith('D:\home\', 'OrdinalIgnoreCase'))
+  { $d = '~' + $p.Substring(7)
   }
 
+  # tell windows terminal what dir we are in for duplication
   if ($pwd.Provider.Name -eq "FileSystem")
   { [Console]::Write("$([char]27)]9;9;`"$p`"$([char]27)\")
   }
+
   $cwd = [IO.Path]::GetFileName($p)
   if (-not $cwd)
   { $cwd = $p
