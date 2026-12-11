@@ -21,6 +21,11 @@ function Invoke-WithColor([scriptblock]$Block)
     }
   }
 }
+
+function ch {
+  cd C:/Users/nicol/
+}
+
 function lg
 { $a = $args
   Invoke-WithColor { lazygit @a }
