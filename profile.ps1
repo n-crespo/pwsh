@@ -46,6 +46,9 @@ function q
 function d
 { Set-Location D:\
 }
+function dh
+{ Set-Location D:\home
+}
 function gp
 { git pull
 }
