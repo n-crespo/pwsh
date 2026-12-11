@@ -2,7 +2,7 @@
 $env:EDITOR = "nvim"
 $env:NVIM_FULL_CONFIG = "true"
 $env:TERM = 'xterm-256color'
-$env:FZF_DEFAULT_OPTS="--info=inline --height=~50% --reverse"
+$env:FZF_DEFAULT_OPTS="--info=inline --height=~50% --reverse --bind=ctrl-bspace:backward-kill-word,ctrl-h:backward-kill-word"
 $env:FZF_DEFAULT_COMMAND="fd --type f --hidden --exclude .git --exclude .venv"
 $env:XDG_DATA_HOME = "$env:LOCALAPPDATA"
 $env:TIME_STYLE="+%b %d %I:%M %p"
