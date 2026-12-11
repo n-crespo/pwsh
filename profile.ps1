@@ -43,6 +43,9 @@ function n.
 function q
 { exit
 }
+function d
+{ Set-Location D:\dev
+}
 function gp
 { git pull
 }
