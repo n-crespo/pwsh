@@ -44,7 +44,7 @@ function q
 { exit
 }
 function d
-{ Set-Location D:\dev
+{ Set-Location D:\
 }
 function gp
 { git pull
@@ -127,7 +127,7 @@ function condai
 }
 
 # prompt (already optimized via .NET calls)
-# shortens $HOME -> ~ (hard-coded check, no regex/cmdlets)
+# shortens $HOME -> ~ and D:\a\b -> /a/b (hard-coded checks, no regex/cmdlets)
 $script:PromptHome = $HOME
 $script:PromptHomeLen = $HOME.Length
 
@@ -135,7 +135,9 @@ function global:prompt
 {
   $p = $pwd.ProviderPath
   $d = $p
-  if ($p.StartsWith($PromptHome, 'OrdinalIgnoreCase') -and ($p.Length -eq $PromptHomeLen -or $p[$PromptHomeLen] -eq '\'))
+  if ($p.StartsWith('D:\', 'OrdinalIgnoreCase'))
+  { $d = '/' + $p.Substring(3).Replace('\', '/')
+  } elseif ($p.StartsWith($PromptHome, 'OrdinalIgnoreCase') -and ($p.Length -eq $PromptHomeLen -or $p[$PromptHomeLen] -eq '\'))
   { $d = '~' + $p.Substring($PromptHomeLen)
   }
 
