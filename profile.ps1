@@ -124,22 +124,30 @@ function condai
 }
 
 # prompt (already optimized via .NET calls)
+# shortens D:\dev -> dev: and $HOME -> ~ (hard-coded checks, no regex/cmdlets)
+$script:PromptHome = $HOME
+$script:PromptHomeLen = $HOME.Length
+
 function global:prompt
 {
-  $displayPath = $pwd.Path -replace [regex]::Escape($HOME), "~"
-  if ($pwd.Provider.Name -eq "FileSystem")
-  {
-    [Console]::Write("$([char]27)]9;9;`"$($pwd.Path)`"$([char]27)\")
-  }
-  $cwd = Split-Path -Leaf $pwd.Path
-  if ([string]::IsNullOrWhiteSpace($cwd))
-  {
-    $cwd = $pwd.Path
+  $p = $pwd.ProviderPath
+  $d = $p
+  if ($p.StartsWith('D:\dev', 'OrdinalIgnoreCase') -and ($p.Length -eq 6 -or $p[6] -eq '\'))
+  { $d = 'dev:' + $p.Substring(6)
+  } elseif ($p.StartsWith($PromptHome, 'OrdinalIgnoreCase') -and ($p.Length -eq $PromptHomeLen -or $p[$PromptHomeLen] -eq '\'))
+  { $d = '~' + $p.Substring($PromptHomeLen)
   }
 
+  if ($pwd.Provider.Name -eq "FileSystem")
+  { [Console]::Write("$([char]27)]9;9;`"$p`"$([char]27)\")
+  }
+  $cwd = [IO.Path]::GetFileName($p)
+  if (-not $cwd)
+  { $cwd = $p
+  }
   $Host.UI.RawUI.WindowTitle = "$cwd - pwsh"
 
-  [Console]::Write("$displayPath »")
+  [Console]::Write("$d »")
   return " "
 }
 
