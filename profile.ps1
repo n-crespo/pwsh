@@ -202,6 +202,11 @@ Set-PSReadLineOption -BellStyle None # shut up
 # works now that wt supports kitty terminal protocol!
 Set-PSReadLineKeyHandler -Chord Ctrl+Backspace -Function BackwardKillWord
 Set-PSReadLineKeyHandler -Chord Ctrl+Enter -Function AcceptSuggestion
+# <C-p>/<C-n> only cycle through history matching what's already typed
+Set-PSReadLineKeyHandler -Chord Ctrl+p -Function HistorySearchBackward
+Set-PSReadLineKeyHandler -Chord Ctrl+n -Function HistorySearchForward
+Set-PSReadLineOption -HistorySearchCursorMovesToEnd
+
 
 Set-PSReadLineKeyHandler -Key Ctrl+j -ScriptBlock {
   [Microsoft.PowerShell.PSConsoleReadLine]::RevertLine()
