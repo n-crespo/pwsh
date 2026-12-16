@@ -207,6 +207,19 @@ Set-PSReadLineKeyHandler -Chord Ctrl+p -Function HistorySearchBackward
 Set-PSReadLineKeyHandler -Chord Ctrl+n -Function HistorySearchForward
 Set-PSReadLineOption -HistorySearchCursorMovesToEnd
 
+# keep trivial commands out of the history file (still recallable this session)
+# and drop lines starting with a space entirely
+Set-PSReadLineOption -AddToHistoryHandler {
+  param([string]$line)
+  if ($line -match '^\s')
+  { return [Microsoft.PowerShell.AddToHistoryOption]::SkipAdding
+  }
+  if ($line.Length -le 3 -or $line -match '^(exit|cls|clear)$')
+  { return [Microsoft.PowerShell.AddToHistoryOption]::MemoryOnly
+  }
+  # default handler keeps lines that look like secrets out of the file
+  [Microsoft.PowerShell.PSConsoleReadLine]::GetDefaultAddToHistoryOption($line)
+}
 
 Set-PSReadLineKeyHandler -Key Ctrl+j -ScriptBlock {
   [Microsoft.PowerShell.PSConsoleReadLine]::RevertLine()
